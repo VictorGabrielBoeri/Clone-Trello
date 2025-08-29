@@ -1,12 +1,65 @@
-# React + Vite
+Treelo — Clone simples do Trello (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Descrição
+Aplicação web que replica o fluxo básico do Trello: quadros com listas (colunas) e cartões, com suporte a drag-and-drop, templates de início e persistência local via localStorage.
 
-Currently, two official plugins are available:
+Recursos
+- Tela inicial com templates:
+  - Quadro em branco
+  - Kanban básico (A Fazer / Fazendo / Feito)
+  - Organização de equipe (Backlog / Sprint / Revisão)
+- Board com:
+  - Criação/edição/exclusão de cartões
+  - Arrastar cartões entre e dentro das listas
+  - Reordenar listas (colunas) por drag-and-drop
+  - Botão flutuante “Adicionar cartão”
+- Persistência: estado salvo em localStorage
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Tecnologias
+- React (Vite)
+- @hello-pangea/dnd (drag-and-drop)
+- uuid (IDs dos cartões)
+- react-router-dom (rotas)
 
-## Expanding the ESLint configuration
+Como executar
+1. Requisitos: Node 18+ e npm
+2. Instale as dependências:
+   npm install
+3. Inicie o servidor de desenvolvimento:
+   npm run dev
+4. Acesse: http://localhost:5173/
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Scripts úteis
+- Desenvolvimento: npm run dev
+- Build: npm run build
+- Preview do build: npm run preview
+
+Estrutura (principal)
+- src/
+  - components/
+    - Board.jsx — lógica do board e DnD
+    - Column.jsx — coluna (lista)
+    - CardItem.jsx — cartão
+  - pages/
+    - Home.jsx, home.css — tela inicial e templates
+  - data/
+    - initialData.js — template Kanban básico
+    - templates.js — função para carregar templates
+  - utils/
+    - storage.js — load/save em localStorage
+  - App.jsx, App.css, main.jsx, index.css
+
+Templates pela URL
+Você pode abrir um template direto pela URL:
+- /board?template=blank
+- /board?template=kanban-basic
+- /board?template=team-org
+
+Roadmap (ideias)
+- Renomear listas/cartões inline
+- Criar nova lista (+ Lista) e ordenação por teclado
+- Tema claro/escuro
+- Persistência por backend (ex.: Supabase/Firebase)
+
+Contribuição
+Fork, crie uma branch e envie um PR. Issues e sugestões são bem-vindas.
